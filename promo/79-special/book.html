@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/tracking.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your $79 Oil Change — Mikey Mobile</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #1E2D5A;
+      --pink: #E8399A;
+      --pink-light: #ff6db8;
+      --white: #ffffff;
+      --off-white: #f8f9fc;
+      --text: #1a1a2e;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--off-white); min-height: 100vh; }
+
+    /* ── TOP BAR ── */
+    .top-bar {
+      background: var(--navy);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .top-bar .logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: white; text-decoration: none; }
+    .top-bar .logo span { color: var(--pink); }
+    .top-bar .step-indicator { font-size: 0.8rem; color: rgba(255,255,255,0.6); font-weight: 600; }
+
+    /* ── PROGRESS ── */
+    .progress-wrap {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+    }
+    .progress-steps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .progress-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      flex: 1;
+      position: relative;
+    }
+    .progress-step::after {
+      content: '';
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      width: 100%;
+      height: 2px;
+      background: var(--border);
+      z-index: 0;
+    }
+    .progress-step:last-child::after { display: none; }
+    .step-circle {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+    .step-circle.done { background: var(--pink); color: white; }
+    .step-circle.active { background: var(--navy); color: white; }
+    .step-circle.pending { background: var(--border); color: var(--muted); }
+    .step-label { font-size: 0.7rem; color: var(--muted); font-weight: 600; text-align: center; }
+    .step-label.active { color: var(--navy); }
+
+    /* ── MAIN ── */
+    .main { max-width: 640px; margin: 0 auto; padding: 32px 16px 64px; }
+
+    .promo-banner {
+      background: var(--pink);
+      color: white;
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .promo-banner .price-tag {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.4rem;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .promo-banner .promo-text { }
+    .promo-banner .promo-text strong { display: block; font-size: 0.95rem; font-weight: 800; }
+    .promo-banner .promo-text span { font-size: 0.8rem; opacity: 0.85; }
+
+    .form-card {
+      background: white;
+      border-radius: 16px;
+      padding: 36px 32px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+      border: 1px solid var(--border);
+    }
+    .form-card h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .form-card .form-subtitle { font-size: 0.9rem; color: var(--muted); margin-bottom: 28px; }
+
+    .form-section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 14px;
+      margin-top: 28px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .form-section-label:first-of-type { margin-top: 0; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-group label { font-size: 0.82rem; font-weight: 600; color: var(--navy); }
+    .form-group label .req { color: var(--pink); }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: white;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--pink);
+    }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .time-btn {
+      padding: 12px 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: white;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .time-btn:hover { border-color: var(--pink); color: var(--pink); }
+    .time-btn.selected { background: var(--pink); border-color: var(--pink); color: white; }
+
+    .submit-btn {
+      display: block;
+      width: 100%;
+      background: var(--pink);
+      color: white;
+      font-family: 'Inter', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 24px;
+      letter-spacing: 0.02em;
+      box-shadow: 0 6px 20px rgba(232,57,154,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(232,57,154,0.45); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .form-guarantee {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .summary-box {
+      background: var(--off-white);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 28px;
+      border: 1px solid var(--border);
+    }
+    .summary-box h3 { font-size: 0.85rem; font-weight: 700; color: var(--navy); margin-bottom: 12px; }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .summary-row:last-child { border-bottom: none; font-weight: 700; }
+    .summary-row .label { color: var(--muted); }
+    .summary-row .value { font-weight: 600; }
+    .summary-row.total .value { color: var(--pink); font-size: 1rem; }
+
+    /* ── UPSELL CHECKBOXES ── */
+    .upsell-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .upsell-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--off-white);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      position: relative;
+    }
+    .upsell-item:hover { border-color: var(--pink); }
+    .upsell-item.checked { border-color: var(--pink); background: #fff0f8; }
+    .upsell-item input[type="checkbox"] { display: none; }
+    .upsell-check {
+      width: 22px; height: 22px;
+      border: 2px solid var(--border);
+      border-radius: 5px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.8rem;
+      color: white;
+      background: white;
+      transition: all 0.15s;
+    }
+    .upsell-item.checked .upsell-check { background: var(--pink); border-color: var(--pink); }
+    .upsell-info { flex: 1; }
+    .upsell-info .upsell-name { font-size: 0.92rem; font-weight: 700; color: var(--navy); }
+    .upsell-info .upsell-desc { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .upsell-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      color: var(--pink);
+      white-space: nowrap;
+    }
+
+    .error-msg {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #b91c1c;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    @media (max-width: 500px) {
+      .form-card { padding: 24px 18px; }
+      .form-row { grid-template-columns: 1fr; }
+      .time-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+<!-- Google Ads Conversion Event Snippet -->
+<script>
+  function gtag_report_conversion() {
+    gtag('event', 'conversion', {
+      'send_to': 'AW-17849517433/9MBpCKWUt4McEPmKqL9C'
+    });
+  }
+</script>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="https://mikeymobile.com" class="logo">Mikey <span>Mobile</span></a>
+    <span class="step-indicator">Step 2 of 3</span>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-steps">
+      <div class="progress-step">
+        <div class="step-circle done">✓</div>
+        <div class="step-label">Offer</div>
+      </div>
+      <div class="progress-step">
+        <div class="step-circle active">2</div>
+        <div class="step-label active">Book</div>
+      </div>
+      <div class="progress-step">
+        <div class="step-circle pending">3</div>
+        <div class="step-label">Confirm</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <div class="promo-banner">
+      <div class="price-tag">$79</div>
+      <div class="promo-text">
+        <strong>4-Cylinder Oil Change Special</strong>
+        <span>Full synthetic + filter + labor · Expires June 30, 2026</span>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h1>Lock In Your Appointment</h1>
+      <p class="form-subtitle">Fill out the form below and we'll confirm your slot. Takes less than 60 seconds.</p>
+
+      <div class="error-msg" id="errorMsg">Please fill in all required fields.</div>
+
+      <form id="bookingForm" novalidate>
+
+        <div class="form-section-label">Your Contact Info</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name <span class="req">*</span></label>
+            <input type="text" id="firstName" placeholder="e.g. Jessica" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name <span class="req">*</span></label>
+            <input type="text" id="lastName" placeholder="e.g. Martinez" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone Number <span class="req">*</span></label>
+            <input type="tel" id="phone" placeholder="(559) 555-0100" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address <span class="req">*</span></label>
+            <input type="email" id="email" placeholder="you@email.com" required>
+          </div>
+        </div>
+
+        <div class="form-section-label">Your Vehicle</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Year <span class="req">*</span></label>
+            <input type="text" id="year" placeholder="e.g. 2021" maxlength="4" required>
+          </div>
+          <div class="form-group">
+            <label>Make <span class="req">*</span></label>
+            <input type="text" id="make" placeholder="e.g. Toyota" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Model <span class="req">*</span></label>
+            <input type="text" id="model" placeholder="e.g. Camry" required>
+          </div>
+          <div class="form-group">
+            <label>Trim / Sub-model</label>
+            <input type="text" id="submodel" placeholder="e.g. SE, LE, XLE">
+          </div>
+        </div>
+
+        <div class="form-section-label">Service Location &amp; Timing</div>
+        <div class="form-group">
+          <label>Service Address <span class="req">*</span></label>
+          <input type="text" id="address" placeholder="123 Main St, Fresno, CA 93720" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Preferred Date <span class="req">*</span></label>
+            <input type="date" id="bookDate" required>
+          </div>
+          <div class="form-group" style="display:none;">
+            <input type="hidden" id="bookTime" value="">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Preferred Time <span class="req">*</span></label>
+          <div class="time-grid">
+            <button type="button" class="time-btn" data-time="8:00 AM – 10:00 AM">8–10 AM</button>
+            <button type="button" class="time-btn" data-time="10:00 AM – 12:00 PM">10 AM–12 PM</button>
+            <button type="button" class="time-btn" data-time="12:00 PM – 2:00 PM">12–2 PM</button>
+            <button type="button" class="time-btn" data-time="2:00 PM – 4:00 PM">2–4 PM</button>
+            <button type="button" class="time-btn" data-time="4:00 PM – 6:00 PM">4–6 PM</button>
+            <button type="button" class="time-btn" data-time="Flexible – Any Time">Flexible</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Any notes for us? (optional)</label>
+          <textarea id="notes" placeholder="e.g. Gate code, parking instructions, specific concerns..."></textarea>
+        </div>
+
+        <div class="form-section-label">Add-On Services (Optional)</div>
+        <div class="upsell-grid">
+          <label class="upsell-item" id="engineFilterItem">
+            <input type="checkbox" id="addEngineFilter">
+            <div class="upsell-check" id="engineFilterCheck"></div>
+            <div class="upsell-info">
+              <div class="upsell-name">Engine Air Filter</div>
+              <div class="upsell-desc">OEM-spec replacement · done during same visit · extends engine life</div>
+            </div>
+            <div class="upsell-price">+$39</div>
+          </label>
+          <label class="upsell-item" id="cabinFilterItem">
+            <input type="checkbox" id="addCabinFilter">
+            <div class="upsell-check" id="cabinFilterCheck"></div>
+            <div class="upsell-info">
+              <div class="upsell-name">Cabin Air Filter</div>
+              <div class="upsell-desc">Cleaner air inside your car · removes dust, pollen &amp; allergens</div>
+            </div>
+            <div class="upsell-price">+$35</div>
+          </label>
+        </div>
+
+        <div class="summary-box">
+          <h3>Your Order Summary</h3>
+          <div class="summary-row">
+            <span class="label">Service</span>
+            <span class="value">4-Cylinder Oil Change</span>
+          </div>
+          <div class="summary-row">
+            <span class="label">Includes</span>
+            <span class="value">Full Synthetic + Filter + Labor</span>
+          </div>
+          <div class="summary-row">
+            <span class="label">Location</span>
+            <span class="value">Your Address</span>
+          </div>
+          <div class="summary-row" id="summaryEngineFilter" style="display:none;">
+            <span class="label">Engine Air Filter</span>
+            <span class="value">+$39</span>
+          </div>
+          <div class="summary-row" id="summaryCabinFilter" style="display:none;">
+            <span class="label">Cabin Air Filter</span>
+            <span class="value">+$35</span>
+          </div>
+          <div class="summary-row total">
+            <span class="label">Total</span>
+            <span class="value" id="summaryTotal">$79 Flat Rate*</span>
+          </div>
+        </div>
+
+        <button type="button" id="submitBtn" class="submit-btn">Confirm My $79 Appointment →</button>
+        <p class="form-guarantee">🔒 No payment now · We invoice after service · 100% satisfaction guaranteed</p>
+
+      </form>
+    </div>
+
+  </div>
+
+  <script>
+    // Set min date to today
+    const dateInput = document.getElementById('bookDate');
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const dd = String(today.getDate()).padStart(2, '0');
+    dateInput.min = `${yyyy}-${mm}-${dd}`;
+    // Set max to June 30, 2026
+    dateInput.max = '2026-06-30';
+
+    // Time slot selection
+    const timeBtns = document.querySelectorAll('.time-btn');
+    const bookTimeInput = document.getElementById('bookTime');
+    // Pre-select first time slot
+    if (timeBtns.length > 0) {
+      timeBtns[0].classList.add('selected');
+      bookTimeInput.value = timeBtns[0].dataset.time;
+    }
+    timeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        timeBtns.forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        bookTimeInput.value = btn.dataset.time;
+      });
+    });
+
+    // Upsell checkboxes
+    const BASE_PRICE = 79;
+    function updateSummary() {
+      const engChecked = document.getElementById('addEngineFilter').checked;
+      const cabChecked = document.getElementById('addCabinFilter').checked;
+      document.getElementById('engineFilterItem').classList.toggle('checked', engChecked);
+      document.getElementById('cabinFilterItem').classList.toggle('checked', cabChecked);
+      document.getElementById('engineFilterCheck').textContent = engChecked ? '✓' : '';
+      document.getElementById('cabinFilterCheck').textContent = cabChecked ? '✓' : '';
+      document.getElementById('summaryEngineFilter').style.display = engChecked ? 'flex' : 'none';
+      document.getElementById('summaryCabinFilter').style.display = cabChecked ? 'flex' : 'none';
+      let total = BASE_PRICE;
+      if (engChecked) total += 39;
+      if (cabChecked) total += 35;
+      document.getElementById('summaryTotal').textContent = `$${total}${total === BASE_PRICE ? ' Flat Rate*' : ''}`;
+    }
+    document.getElementById('addEngineFilter').addEventListener('change', updateSummary);
+    document.getElementById('addCabinFilter').addEventListener('change', updateSummary);
+
+    // Form submit
+    document.getElementById('submitBtn').addEventListener('click', function() {
+
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName  = document.getElementById('lastName').value.trim();
+      const phone     = document.getElementById('phone').value.trim();
+      const email     = document.getElementById('email').value.trim();
+      const year      = document.getElementById('year').value.trim();
+      const make      = document.getElementById('make').value.trim();
+      const model     = document.getElementById('model').value.trim();
+      const address   = document.getElementById('address').value.trim();
+      const bookDate  = document.getElementById('bookDate').value;
+      const bookTime  = document.getElementById('bookTime').value;
+      const submodel  = document.getElementById('submodel').value.trim();
+      const notes     = document.getElementById('notes').value.trim();
+      const addEngineFilter = document.getElementById('addEngineFilter').checked;
+      const addCabinFilter  = document.getElementById('addCabinFilter').checked;
+      const errorMsg  = document.getElementById('errorMsg');
+
+      const missing = [];
+      if (!firstName) missing.push('First Name');
+      if (!lastName)  missing.push('Last Name');
+      if (!phone)     missing.push('Phone');
+      if (!email)     missing.push('Email');
+      if (!year)      missing.push('Year');
+      if (!make)      missing.push('Make');
+      if (!model)     missing.push('Model');
+      if (!address)   missing.push('Service Address');
+      if (!bookDate)  missing.push('Preferred Date');
+      if (!bookTime)  missing.push('Time Slot');
+      if (missing.length > 0) {
+        errorMsg.style.display = 'block';
+        errorMsg.textContent = 'Please complete: ' + missing.join(', ');
+        errorMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      errorMsg.style.display = 'none';
+
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+
+      // Send booking email via the existing book.php API
+      fetch('/promo/79-special/api/book.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: firstName + ' ' + lastName,
+          phone, email,
+          year, make, model, submodel, mileage: '',
+          address, book_date: bookDate, book_time: bookTime, notes,
+          engine_type: '4-Cylinder',
+          oil_type: 'Full Synthetic',
+          oil_capacity: '4–5 qts',
+          base_price: 79,
+          extra_quarts: 0,
+          add_engine_filter: addEngineFilter,
+          add_cabin_filter: addCabinFilter,
+          engine_filter_price: addEngineFilter ? 39 : 0,
+          cabin_filter_price: addCabinFilter ? 35 : 0
+        })
+      })
+      .then(r => {
+        if (!r.ok) throw new Error('Booking request failed');
+        return r.json();
+      })
+      .then((data) => {
+        if (data && data.success === false) throw new Error('Booking request failed');
+        // Store data for thank-you page
+        sessionStorage.setItem('mm_booking', JSON.stringify({
+          name: firstName,
+          vehicle: `${year} ${make} ${model}`,
+          date: bookDate,
+          time: bookTime,
+          address
+        }));
+        gtag_report_conversion();
+        window.location.href = 'thank-you.html';
+      })
+      .catch((err) => {
+        console.error('Booking error:', err);
+        // Even if API fails, still go to thank-you so user isn't stuck
+        sessionStorage.setItem('mm_booking', JSON.stringify({
+          name: firstName,
+          vehicle: `${year} ${make} ${model}`,
+          date: bookDate,
+          time: bookTime,
+          address
+        }));
+        window.location.href = 'thank-you.html';
+      });
+    });
+  </script>
+
+</body>
+</html>
