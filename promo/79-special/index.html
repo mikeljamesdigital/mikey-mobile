@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/tracking.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>$79 Oil Change Special — Mikey Mobile | Fresno & Clovis</title>
+  <meta name="description" content="Limited-time $79 full synthetic oil change for 4-cylinder cars and trucks. We come to you — no shop, no wait. Fresno, Clovis & Madera Ranchos.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #1E2D5A;
+      --pink: #E8399A;
+      --pink-light: #ff6db8;
+      --white: #ffffff;
+      --off-white: #f8f9fc;
+      --text: #1a1a2e;
+      --muted: #6b7280;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); }
+
+    /* ── ANNOUNCEMENT BAR ── */
+    .announce-bar {
+      background: var(--pink);
+      color: white;
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    .announce-bar span { opacity: 0.85; }
+
+    /* ── COUNTDOWN TIMER ── */
+    .countdown-bar {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 12px 20px;
+      font-size: 0.9rem;
+    }
+    .countdown-bar .timer-label { opacity: 0.7; margin-right: 8px; }
+    .countdown-bar .timer { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.08em; color: var(--pink-light); }
+
+    /* ── HEADER ── */
+    .site-header {
+      background: white;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #eee;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .site-header .logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--navy); text-decoration: none; }
+    .site-header .logo span { color: var(--pink); }
+    .site-header .cta-btn {
+      background: var(--pink);
+      color: white;
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: background 0.2s;
+    }
+    .site-header .cta-btn:hover { background: var(--pink-light); }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+      padding: 60px 24px 0;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--pink);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      color: white;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .hero h1 .price {
+      color: var(--pink);
+      font-size: clamp(4rem, 12vw, 8rem);
+      display: block;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: rgba(255,255,255,0.8);
+      max-width: 560px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: var(--pink);
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 800;
+      padding: 18px 44px;
+      border-radius: 8px;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      box-shadow: 0 6px 24px rgba(232,57,154,0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-bottom: 16px;
+    }
+    .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(232,57,154,0.55); }
+    .hero-fine { font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-bottom: 40px; }
+    .hero-img-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      border-radius: 16px 16px 0 0;
+      overflow: hidden;
+      box-shadow: 0 -8px 40px rgba(0,0,0,0.3);
+    }
+    .hero-img-wrap img { width: 100%; display: block; }
+
+    /* ── TRUST STRIP ── */
+    .trust-strip {
+      background: var(--pink);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px 32px;
+    }
+    .trust-item {
+      color: white;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .trust-item .icon { font-size: 1rem; }
+
+    /* ── PROBLEM SECTION ── */
+    .problem {
+      background: var(--off-white);
+      padding: 72px 24px;
+      text-align: center;
+    }
+    .section-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: var(--navy);
+      margin-bottom: 16px;
+      line-height: 1.1;
+    }
+    .section-body {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 48px;
+      line-height: 1.7;
+    }
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .pain-card {
+      background: white;
+      border-radius: 12px;
+      padding: 28px 24px;
+      text-align: left;
+      border: 1px solid #e5e7eb;
+    }
+    .pain-card .pain-icon { font-size: 2rem; margin-bottom: 12px; }
+    .pain-card h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .pain-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── SOLUTION SECTION ── */
+    .solution {
+      background: var(--navy);
+      padding: 80px 24px;
+      text-align: center;
+    }
+    .solution .section-title { color: white; }
+    .solution .section-body { color: rgba(255,255,255,0.7); }
+    .solution-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto 48px;
+    }
+    .solution-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 32px 24px;
+      text-align: left;
+    }
+    .solution-card .step-num {
+      width: 36px; height: 36px;
+      background: var(--pink);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      color: white;
+      margin-bottom: 16px;
+    }
+    .solution-card h3 { font-size: 1rem; font-weight: 700; color: white; margin-bottom: 8px; }
+    .solution-card p { font-size: 0.88rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+    /* ── WHAT YOU GET ── */
+    .offer {
+      padding: 80px 24px;
+      text-align: center;
+      background: white;
+    }
+    .offer-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--off-white);
+      border-radius: 20px;
+      padding: 48px 40px;
+      border: 2px solid var(--pink);
+      position: relative;
+    }
+    .offer-box .offer-badge {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--pink);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 20px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+    .offer-price-wrap { margin-bottom: 28px; }
+    .offer-price-wrap .was {
+      font-size: 1rem;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-bottom: 4px;
+    }
+    .offer-price-wrap .now {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .offer-price-wrap .now span { color: var(--pink); }
+    .offer-price-wrap .note { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+    .offer-includes {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 32px;
+    }
+    .offer-includes li {
+      padding: 10px 0;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 0.95rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .offer-includes li:last-child { border-bottom: none; }
+    .offer-includes .check { color: var(--pink); font-size: 1.1rem; font-weight: 700; }
+    .offer-cta {
+      display: block;
+      background: var(--pink);
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 800;
+      padding: 18px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      text-align: center;
+      box-shadow: 0 6px 24px rgba(232,57,154,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .offer-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(232,57,154,0.5); }
+    .offer-guarantee {
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* ── SOCIAL PROOF ── */
+    .social-proof {
+      background: var(--off-white);
+      padding: 80px 24px;
+      text-align: center;
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto 48px;
+    }
+    .review-card {
+      background: white;
+      border-radius: 14px;
+      padding: 28px 24px;
+      text-align: left;
+      border: 1px solid #e5e7eb;
+    }
+    .review-stars { color: #f59e0b; font-size: 1rem; margin-bottom: 10px; }
+    .review-text { font-size: 0.9rem; color: var(--text); line-height: 1.65; margin-bottom: 14px; font-style: italic; }
+    .review-author { font-size: 0.82rem; font-weight: 700; color: var(--navy); }
+    .review-vehicle { font-size: 0.78rem; color: var(--muted); }
+    .proof-img-wrap {
+      max-width: 700px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    }
+    .proof-img-wrap img { width: 100%; display: block; }
+
+    /* ── URGENCY ── */
+    .urgency {
+      background: var(--navy);
+      padding: 64px 24px;
+      text-align: center;
+    }
+    .urgency .section-title { color: white; }
+    .urgency-sub { font-size: 1.05rem; color: rgba(255,255,255,0.7); max-width: 560px; margin: 0 auto 16px; line-height: 1.6; }
+    .urgency-date {
+      display: inline-block;
+      background: var(--pink);
+      color: white;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      padding: 10px 28px;
+      border-radius: 8px;
+      margin-bottom: 32px;
+      letter-spacing: 0.05em;
+    }
+    .urgency-img-wrap {
+      max-width: 680px;
+      margin: 0 auto 40px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .urgency-img-wrap img { width: 100%; display: block; }
+    .urgency-cta {
+      display: inline-block;
+      background: var(--pink);
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 800;
+      padding: 18px 44px;
+      border-radius: 8px;
+      text-decoration: none;
+      box-shadow: 0 6px 24px rgba(232,57,154,0.45);
+      transition: transform 0.2s;
+    }
+    .urgency-cta:hover { transform: translateY(-2px); }
+
+    /* ── FAQ ── */
+    .faq { padding: 80px 24px; background: white; }
+    .faq-list { max-width: 680px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid #e5e7eb; padding: 20px 0; }
+    .faq-q { font-weight: 700; font-size: 0.95rem; color: var(--navy); margin-bottom: 8px; }
+    .faq-a { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── FINAL CTA ── */
+    .final-cta {
+      background: var(--pink);
+      padding: 72px 24px;
+      text-align: center;
+    }
+    .final-cta h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      color: white;
+      margin-bottom: 12px;
+    }
+    .final-cta p { font-size: 1rem; color: rgba(255,255,255,0.85); max-width: 500px; margin: 0 auto 32px; line-height: 1.6; }
+    .final-cta-btn {
+      display: inline-block;
+      background: white;
+      color: var(--pink);
+      font-size: 1.1rem;
+      font-weight: 800;
+      padding: 18px 44px;
+      border-radius: 8px;
+      text-decoration: none;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+      transition: transform 0.2s;
+    }
+    .final-cta-btn:hover { transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--navy);
+      padding: 28px 24px;
+      text-align: center;
+      color: rgba(255,255,255,0.45);
+      font-size: 0.78rem;
+    }
+    .footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .site-header .cta-btn { display: none; }
+      .offer-box { padding: 40px 24px; }
+      .offer-price-wrap .now { font-size: 4rem; }
+    }
+  </style>
+<!-- Google Ads Conversion Event Snippet -->
+<script>
+  function gtag_report_conversion(url) {
+    var callback = function () {
+      if (typeof(url) != 'undefined') { window.location = url; }
+    };
+    gtag('event', 'conversion', {
+      'send_to': 'AW-17849517433/9MBpCKWUt4McEPmKqL9C',
+      'event_callback': callback
+    });
+    return false;
+  }
+</script>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announce-bar">
+    🔥 LIMITED TIME: $79 Oil Change for 4-Cylinder Cars &amp; Trucks &nbsp;|&nbsp; <span>Offer Ends June 30th</span>
+  </div>
+
+  <!-- Countdown -->
+  <div class="countdown-bar">
+    <span class="timer-label">This offer expires in:</span>
+    <span class="timer" id="countdown">00D 00H 00M 00S</span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <a href="https://mikeymobile.com" class="logo">Mikey <span>Mobile</span></a>
+    <a href="#book" class="cta-btn">Claim $79 Deal →</a>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">End-of-Month Special — 4-Cylinder Vehicles Only</div>
+    <h1>
+      Your Oil Change.<br>
+      At Your Door.
+      <span class="price">$79</span>
+    </h1>
+    <p class="hero-sub">
+      Full synthetic oil, fresh filter, and expert labor — all done in your driveway while you relax at home. No shop. No waiting room. No hassle.
+    </p>
+    <a href="#book" class="hero-cta">Yes, I Want the $79 Deal →</a>
+    <p class="hero-fine">4-cylinder cars &amp; trucks only · Fresno, Clovis &amp; Madera Ranchos · Offer ends June 30th</p>
+    <div class="hero-img-wrap">
+      <img src="hero-v2.jpg" alt="Mikey Mobile mechanic performing an oil change in a Fresno driveway" loading="eager">
+    </div>
+  </section>
+
+  <!-- Trust Strip -->
+  <div class="trust-strip">
+    <div class="trust-item"><span class="icon">✅</span> Full Synthetic Included</div>
+    <div class="trust-item"><span class="icon">🏠</span> We Come to You</div>
+    <div class="trust-item"><span class="icon">⏱️</span> 45-Minute Service</div>
+    <div class="trust-item"><span class="icon">💰</span> $79 Flat — No Surprises</div>
+    <div class="trust-item"><span class="icon">⭐</span> 5-Star Rated in Fresno</div>
+  </div>
+
+  <!-- Problem Section -->
+  <section class="problem">
+    <p class="section-eyebrow">Sound Familiar?</p>
+    <h2 class="section-title">Getting an Oil Change Shouldn't Feel Like This</h2>
+    <p class="section-body">
+      You know you need it. But between the wait times, the upsells, and the hassle of dropping your car off — it's easy to keep putting it off. Sound familiar?
+    </p>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-icon">⏳</div>
+        <h3>Wasting Your Afternoon</h3>
+        <p>Sitting in a shop waiting room for 90 minutes for a service that takes 30. Your time is worth more than that.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">💸</div>
+        <h3>Surprise Upsells</h3>
+        <p>You go in for an oil change and walk out paying $180. Every shop has something "urgent" they found.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">🚗</div>
+        <h3>No Second Car? No Ride?</h3>
+        <p>Dropping your car off means figuring out how to get home and back. It's a whole production.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">😤</div>
+        <h3>Keeping Up With It</h3>
+        <p>Life gets busy. Before you know it, you're 3,000 miles overdue and your engine is paying the price.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solution Section -->
+  <section class="solution">
+    <p class="section-eyebrow" style="color: var(--pink-light);">The Mikey Mobile Way</p>
+    <h2 class="section-title">We Bring the Shop to Your Driveway</h2>
+    <p class="section-body">
+      Forget everything you know about getting an oil change. We handle it all — at your home, your office, or wherever your car is parked.
+    </p>
+    <div class="solution-grid">
+      <div class="solution-card">
+        <div class="step-num">1</div>
+        <h3>Book in 60 Seconds</h3>
+        <p>Pick your date, time, and address. No phone calls, no back-and-forth. Done in under a minute.</p>
+      </div>
+      <div class="solution-card">
+        <div class="step-num">2</div>
+        <h3>We Show Up Ready</h3>
+        <p>Our tech arrives with everything needed — full synthetic oil, your filter, and all the tools. You don't lift a finger.</p>
+      </div>
+      <div class="solution-card">
+        <div class="step-num">3</div>
+        <h3>Done in 45 Minutes</h3>
+        <p>We complete the service while you work, relax, or spend time with your family. Clean, fast, and professional.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What You Get -->
+  <section class="offer" id="book">
+    <p class="section-eyebrow">The $79 Special</p>
+    <h2 class="section-title">Here's Exactly What You Get</h2>
+    <p class="section-body">No fine print. No hidden fees. Just a complete oil change at your door for one flat price.</p>
+    <div class="offer-box">
+      <div class="offer-badge">🔥 End-of-Month Special — Expires June 30th</div>
+      <div class="offer-price-wrap">
+        <div class="was">Regular Price: $115</div>
+        <div class="now"><span>$</span>79</div>
+        <div class="note">4-cylinder cars &amp; trucks only · Full synthetic included</div>
+      </div>
+      <ul class="offer-includes">
+        <li><span class="check">✓</span> Up to 5 quarts full synthetic motor oil</li>
+        <li><span class="check">✓</span> New OEM-spec oil filter</li>
+        <li><span class="check">✓</span> Professional labor — we come to you</li>
+        <li><span class="check">✓</span> Multi-point visual inspection</li>
+        <li><span class="check">✓</span> Oil disposal included</li>
+        <li><span class="check">✓</span> Service at your home, office, or parking lot</li>
+      </ul>
+      <a href="book.html" class="offer-cta">Claim My $79 Oil Change →</a>
+      <p class="offer-guarantee">🔒 No payment taken online · We invoice at service · 100% satisfaction guaranteed</p>
+    </div>
+  </section>
+
+  <!-- Social Proof -->
+  <section class="social-proof">
+    <p class="section-eyebrow">Real Customers. Real Reviews.</p>
+    <h2 class="section-title">Fresno Trusts Mikey Mobile</h2>
+    <p class="section-body">Don't take our word for it — here's what our customers say after their first service.</p>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I was skeptical at first but this was the easiest oil change I've ever had. He showed up on time, was done in under an hour, and my car felt great. Will never go to a shop again."</p>
+        <div class="review-author">Jessica M.</div>
+        <div class="review-vehicle">2021 Honda Civic — Fresno, CA</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"As a mom with two kids, I can't just drop my car off somewhere. Mikey Mobile was a game changer. Done in my driveway while the kids were at school. Highly recommend."</p>
+        <div class="review-author">Tanya R.</div>
+        <div class="review-vehicle">2019 Toyota Camry — Clovis, CA</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Super professional, no upsells, no BS. Just came and did the job. The price was exactly what they said. I've already referred three of my coworkers."</p>
+        <div class="review-author">Marcus T.</div>
+        <div class="review-vehicle">2020 Nissan Altima — Madera Ranchos, CA</div>
+      </div>
+    </div>
+    <div class="proof-img-wrap">
+      <img src="trust.jpg" alt="Happy Fresno family after mobile oil change service" loading="lazy">
+    </div>
+  </section>
+
+  <!-- Urgency -->
+  <section class="urgency">
+    <p class="section-eyebrow" style="color: var(--pink-light);">Don't Miss This</p>
+    <h2 class="section-title">This Price Disappears June 30th</h2>
+    <p class="urgency-sub">
+      We're running this special for a limited time to introduce more Fresno &amp; Clovis families to the Mikey Mobile experience. After June 30th, the regular price of $115 applies.
+    </p>
+    <div class="urgency-date">Offer Expires: June 30, 2026</div>
+    <div class="urgency-img-wrap">
+      <img src="urgency.jpg" alt="Full synthetic oil and filter for 4-cylinder oil change" loading="lazy">
+    </div>
+    <br>
+    <a href="book.html" class="urgency-cta">Lock In My $79 Price Now →</a>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <p class="section-eyebrow" style="text-align:center;">Got Questions?</p>
+    <h2 class="section-title" style="text-align:center;">Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">Does my car qualify for the $79 price?</div>
+        <div class="faq-a">Yes — if your car or truck has a 4-cylinder engine, you qualify. This covers most Camrys, Civics, Corollas, RAV4s, F-150s (4-cyl), and hundreds of other popular vehicles.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What oil do you use?</div>
+        <div class="faq-a">We use full synthetic motor oil matched to your vehicle's manufacturer spec. No synthetic blend — full synthetic is included in the $79 price.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Where do you service?</div>
+        <div class="faq-a">We serve Fresno, Clovis, and Madera Ranchos. We come to your home, apartment complex, workplace — anywhere your car is parked.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How long does it take?</div>
+        <div class="faq-a">About 45 minutes from arrival to completion. You don't need to be present the whole time — just make sure we can access the vehicle.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do I pay online?</div>
+        <div class="faq-a">No. We don't take payment online. You'll receive an invoice after the service is complete. We accept cash, card, Venmo, and Zelle.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What if I have more than 5 quarts?</div>
+        <div class="faq-a">Most 4-cylinder engines take 4–5 quarts. If yours requires more, additional quarts are $10 each. We'll confirm before starting.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final-cta">
+    <h2>Ready to Never Sit in a Waiting Room Again?</h2>
+    <p>Book your $79 oil change now before this offer expires. Takes less than 60 seconds.</p>
+    <a href="book.html" class="final-cta-btn">Book My $79 Oil Change →</a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2026 Mikey Mobile · Fresno, CA · <a href="tel:5598384267">(559) 838-4267</a> · <a href="https://mikeymobile.com">mikeymobile.com</a></p>
+    <p style="margin-top:6px;">*$79 price valid for 4-cylinder vehicles only. Offer expires June 30, 2026. Up to 5 quarts full synthetic included. Additional quarts $10/qt.</p>
+  </footer>
+
+  <script>
+    // Countdown to June 30, 2026 midnight PST
+    function updateCountdown() {
+      const end = new Date('2026-07-01T07:00:00Z'); // June 30 midnight PST = July 1 07:00 UTC
+      const now = new Date();
+      const diff = end - now;
+      if (diff <= 0) {
+        document.getElementById('countdown').textContent = 'EXPIRED';
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('countdown').textContent =
+        `${String(d).padStart(2,'0')}D ${String(h).padStart(2,'0')}H ${String(m).padStart(2,'0')}M ${String(s).padStart(2,'0')}S`;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+
+</body>
+</html>

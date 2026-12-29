@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/tracking.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>You're Booked! — Mikey Mobile</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #1E2D5A;
+      --pink: #E8399A;
+      --pink-light: #ff6db8;
+      --white: #ffffff;
+      --off-white: #f8f9fc;
+      --text: #1a1a2e;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--off-white); min-height: 100vh; }
+
+    /* ── TOP BAR ── */
+    .top-bar {
+      background: var(--navy);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .top-bar .logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: white; text-decoration: none; }
+    .top-bar .logo span { color: var(--pink); }
+    .top-bar .step-indicator { font-size: 0.8rem; color: rgba(255,255,255,0.6); font-weight: 600; }
+
+    /* ── PROGRESS ── */
+    .progress-wrap {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+    }
+    .progress-steps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .progress-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      flex: 1;
+      position: relative;
+    }
+    .progress-step::after {
+      content: '';
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      width: 100%;
+      height: 2px;
+      background: var(--pink);
+      z-index: 0;
+    }
+    .progress-step:last-child::after { display: none; }
+    .step-circle {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+    .step-circle.done { background: var(--pink); color: white; }
+    .step-label { font-size: 0.7rem; color: var(--muted); font-weight: 600; text-align: center; }
+    .step-label.done-label { color: var(--pink); }
+
+    /* ── MAIN ── */
+    .main { max-width: 600px; margin: 0 auto; padding: 40px 16px 64px; }
+
+    /* ── CONFIRMATION CARD ── */
+    .confirm-card {
+      background: white;
+      border-radius: 20px;
+      padding: 48px 36px;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .confirm-icon {
+      width: 72px; height: 72px;
+      background: linear-gradient(135deg, var(--pink), var(--pink-light));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 20px;
+      box-shadow: 0 8px 24px rgba(232,57,154,0.35);
+    }
+    .confirm-card h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.6rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .confirm-card .confirm-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .booking-summary {
+      background: var(--off-white);
+      border-radius: 12px;
+      padding: 20px 24px;
+      text-align: left;
+      margin-bottom: 28px;
+      border: 1px solid var(--border);
+    }
+    .booking-summary h3 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 14px;
+    }
+    .booking-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .booking-row:last-child { border-bottom: none; }
+    .booking-row .b-label { color: var(--muted); font-weight: 500; min-width: 80px; }
+    .booking-row .b-value { font-weight: 600; color: var(--text); text-align: right; }
+    .booking-row .b-value.price { color: var(--pink); font-size: 1rem; }
+
+    .what-next {
+      text-align: left;
+      margin-bottom: 28px;
+    }
+    .what-next h3 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .next-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .next-item:last-child { border-bottom: none; }
+    .next-item .next-num {
+      width: 24px; height: 24px;
+      background: var(--pink);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .next-item p { color: var(--text); line-height: 1.5; }
+    .next-item p strong { color: var(--navy); }
+
+    /* ── SOCIAL SECTION ── */
+    .social-card {
+      background: var(--navy);
+      border-radius: 20px;
+      padding: 40px 32px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .social-card h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: white;
+      margin-bottom: 8px;
+    }
+    .social-card p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+      max-width: 420px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
+    }
+    .social-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .social-btn:hover { transform: translateY(-2px); }
+    .social-btn.instagram {
+      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      color: white;
+      box-shadow: 0 4px 16px rgba(220,39,67,0.4);
+    }
+    .social-btn.tiktok {
+      background: #010101;
+      color: white;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    }
+    .social-btn svg { width: 22px; height: 22px; fill: white; flex-shrink: 0; }
+
+    /* ── REFER SECTION ── */
+    .refer-card {
+      background: white;
+      border-radius: 16px;
+      padding: 28px 28px;
+      text-align: center;
+      border: 2px solid var(--pink);
+      margin-bottom: 24px;
+    }
+    .refer-card .refer-badge {
+      display: inline-block;
+      background: var(--pink);
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 14px;
+    }
+    .refer-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .refer-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .refer-card a {
+      display: inline-block;
+      background: var(--pink);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--navy);
+      padding: 24px;
+      text-align: center;
+      color: rgba(255,255,255,0.45);
+      font-size: 0.78rem;
+    }
+    .footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="https://mikeymobile.com" class="logo">Mikey <span>Mobile</span></a>
+    <span class="step-indicator">Step 3 of 3</span>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-steps">
+      <div class="progress-step">
+        <div class="step-circle done">✓</div>
+        <div class="step-label done-label">Offer</div>
+      </div>
+      <div class="progress-step">
+        <div class="step-circle done">✓</div>
+        <div class="step-label done-label">Book</div>
+      </div>
+      <div class="progress-step">
+        <div class="step-circle done">✓</div>
+        <div class="step-label done-label">Done!</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- Confirmation Card -->
+    <div class="confirm-card">
+      <div class="confirm-icon">✓</div>
+      <h1>You're All Set, <span id="customerName">Friend</span>!</h1>
+      <p class="confirm-sub">
+        Your $79 oil change appointment has been received. We'll reach out to confirm your exact time slot within a few hours.
+      </p>
+
+      <div class="booking-summary">
+        <h3>Booking Summary</h3>
+        <div class="booking-row">
+          <span class="b-label">Service</span>
+          <span class="b-value">4-Cylinder Oil Change</span>
+        </div>
+        <div class="booking-row">
+          <span class="b-label">Vehicle</span>
+          <span class="b-value" id="summaryVehicle">—</span>
+        </div>
+        <div class="booking-row">
+          <span class="b-label">Date</span>
+          <span class="b-value" id="summaryDate">—</span>
+        </div>
+        <div class="booking-row">
+          <span class="b-label">Time</span>
+          <span class="b-value" id="summaryTime">—</span>
+        </div>
+        <div class="booking-row">
+          <span class="b-label">Address</span>
+          <span class="b-value" id="summaryAddress">—</span>
+        </div>
+        <div class="booking-row">
+          <span class="b-label">Total</span>
+          <span class="b-value price">$79 Flat Rate</span>
+        </div>
+      </div>
+
+      <div class="what-next">
+        <h3>What Happens Next</h3>
+        <div class="next-item">
+          <div class="next-num">1</div>
+          <p><strong>We'll confirm your slot</strong> — expect a text or call from us within a few hours to lock in your exact time.</p>
+        </div>
+        <div class="next-item">
+          <div class="next-num">2</div>
+          <p><strong>We show up ready</strong> — our tech arrives with your oil, filter, and everything needed. Just make sure we can access the vehicle.</p>
+        </div>
+        <div class="next-item">
+          <div class="next-num">3</div>
+          <p><strong>Done in 45 minutes</strong> — we complete the service and send you a digital invoice. Pay by card, cash, Venmo, or Zelle.</p>
+        </div>
+      </div>
+
+      <p style="font-size:0.82rem; color:var(--muted);">
+        Questions? Call or text us at <a href="tel:5598384267" style="color:var(--pink); font-weight:700;">(559) 838-4267</a>
+      </p>
+    </div>
+
+    <!-- Social Follow -->
+    <div class="social-card">
+      <h2>Stay in the Loop</h2>
+      <p>Follow us for exclusive deals, service tips, and behind-the-scenes content. Our followers always hear about specials first.</p>
+      <div class="social-btns">
+        <a href="https://www.instagram.com/mikeymobileservice" target="_blank" rel="noopener" class="social-btn instagram">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          Follow on Instagram
+        </a>
+        <a href="https://www.tiktok.com/@mikeymobile" target="_blank" rel="noopener" class="social-btn tiktok">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg>
+          Follow on TikTok
+        </a>
+      </div>
+    </div>
+
+    <!-- Refer a Friend -->
+    <div class="refer-card">
+      <div class="refer-badge">🎁 Refer a Friend</div>
+      <h3>Know Someone Who Needs an Oil Change?</h3>
+      <p>Share this deal with a friend. When they book their first service, you both win — ask us about our referral discount when we confirm your appointment.</p>
+      <a href="https://mikeymobile.com/promo/79-special" onclick="if(navigator.share){navigator.share({title:'$79 Oil Change — Mikey Mobile',url:'https://mikeymobile.com/promo/79-special'});return false;}">
+        Share This Deal →
+      </a>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <p>© 2026 Mikey Mobile · Fresno, CA · <a href="tel:5598384267">(559) 838-4267</a> · <a href="https://mikeymobile.com">mikeymobile.com</a></p>
+  </footer>
+
+  <script>
+    // Populate booking summary from sessionStorage
+    const booking = JSON.parse(sessionStorage.getItem('mm_booking') || '{}');
+    if (booking.name) {
+      document.getElementById('customerName').textContent = booking.name;
+    }
+    if (booking.vehicle) {
+      document.getElementById('summaryVehicle').textContent = booking.vehicle;
+    }
+    if (booking.date) {
+      const d = new Date(booking.date + 'T12:00:00');
+      document.getElementById('summaryDate').textContent = d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    }
+    if (booking.time) {
+      document.getElementById('summaryTime').textContent = booking.time;
+    }
+    if (booking.address) {
+      document.getElementById('summaryAddress').textContent = booking.address;
+    }
+  </script>
+
+</body>
+</html>
