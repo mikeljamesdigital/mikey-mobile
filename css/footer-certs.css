@@ -1,0 +1,128 @@
+/* Certification badges injected into every site footer */
+.footer-certs {
+    max-width: 1200px;
+    margin: 8px auto 0;
+    padding: 22px 12px 8px;
+    text-align: center;
+    clear: both;
+}
+
+.footer-certs-heading {
+    font-family: 'Teko', 'Bebas Neue', sans-serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffffff;
+    opacity: 0.9;
+    margin: 0 0 14px;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+.footer-certs-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px 22px;
+}
+
+.footer-certs-row img,
+.footer-cert-epa {
+    height: 64px;
+    width: auto;
+    max-width: 100%;
+    display: block;
+    flex: 0 0 auto;
+}
+
+.footer-certs-row img {
+    object-fit: contain;
+}
+
+.footer-cert-epa {
+    box-sizing: border-box;
+    width: 176px;
+    padding: 8px 12px 8px 14px;
+    border-radius: 8px;
+    background: #ffffff;
+    border-left: 5px solid #E8399A;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.footer-cert-epa-title,
+.footer-cert-epa-sub {
+    display: block;
+    font-family: Inter, Arial, sans-serif;
+    line-height: 1.15;
+    margin: 0;
+    padding: 0;
+}
+
+.footer-cert-epa-title {
+    color: #1E2D5A;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.footer-cert-epa-sub {
+    color: #E8399A;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 4px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+footer.footer-certs-only {
+    background: #2C3E5C;
+    color: #ffffff;
+    padding: 18px 16px 22px;
+}
+
+footer.footer-certs-only .footer-certs {
+    margin: 0;
+    padding: 0;
+}
+
+@media (max-width: 768px) {
+    .footer-certs {
+        padding: 18px 8px 6px;
+    }
+
+    .footer-certs-heading {
+        font-size: 1.05rem;
+        margin-bottom: 12px;
+    }
+
+    .footer-certs-row {
+        gap: 12px 14px;
+    }
+
+    .footer-certs-row img,
+    .footer-cert-epa {
+        height: 52px;
+    }
+
+    .footer-cert-epa {
+        width: 148px;
+        padding: 6px 10px 6px 12px;
+        border-left-width: 4px;
+        border-radius: 7px;
+    }
+
+    .footer-cert-epa-title {
+        font-size: 10px;
+    }
+
+    .footer-cert-epa-sub {
+        font-size: 9px;
+        margin-top: 3px;
+    }
+}
