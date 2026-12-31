@@ -126,7 +126,7 @@ footer {
 
 .footer-cert-epa {
     box-sizing: border-box;
-    width: 176px;
+    width: 214px;
     padding: 8px 12px 8px 14px;
     border-radius: 8px;
     background: #ffffff;
@@ -151,6 +151,7 @@ footer {
     color: #1E2D5A;
     font-size: 12px;
     font-weight: 700;
+    white-space: nowrap;
 }
 
 .footer-cert-epa-sub {
@@ -179,7 +180,7 @@ footer {
         height: 52px;
     }
     .footer-cert-epa {
-        width: 148px;
+        width: 176px;
         padding: 6px 10px 6px 12px;
         border-left-width: 4px;
     }

@@ -84,7 +84,7 @@
         }
         var link = document.createElement('link');
         link.rel = 'stylesheet';
-        link.href = '/css/footer-certs.css?v=1';
+        link.href = '/css/footer-certs.css?v=2';
         link.setAttribute('data-footer-certs', '1');
         document.head.appendChild(link);
     }
